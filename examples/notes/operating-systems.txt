@@ -1,0 +1,5 @@
+A deadlock needs four conditions at the same time: mutual exclusion,
+hold and wait, no preemption, and circular wait.
+
+Paging divides memory into fixed-size frames. A page fault happens when
+a program uses a page that is not in memory.
