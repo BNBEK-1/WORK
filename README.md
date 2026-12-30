@@ -19,8 +19,8 @@ It runs on your computer, uses only the Python standard library and never sends 
 You need Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/BNBEK-1/WORK.git
-cd WORK
+git clone https://github.com/BNBEK-1/citenotes.git
+cd citenotes
 pip install -e .
 
 citenotes index examples/notes
