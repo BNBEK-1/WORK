@@ -1,0 +1,80 @@
+{"split": "tune", "question": "How many comparisons does binary search need?", "file": "algorithms.md", "heading": "Binary search"}
+{"split": "test", "question": "How do I look up a value in a sorted array quickly?", "file": "algorithms.md", "heading": "Binary search"}
+{"split": "tune", "question": "How much extra memory does merge sort use?", "file": "algorithms.md", "heading": "Merge sort"}
+{"split": "test", "question": "When does quicksort become slow?", "file": "algorithms.md", "heading": "Quicksort"}
+{"split": "tune", "question": "What happens when two keys land in the same bucket?", "file": "algorithms.md", "heading": "Hash tables"}
+{"split": "test", "question": "What is the difference between memoization and tabulation?", "file": "algorithms.md", "heading": "Dynamic programming"}
+{"split": "tune", "question": "How do I avoid solving the same subproblem again?", "file": "algorithms.md", "heading": "Dynamic programming"}
+{"split": "test", "question": "Which traversal uses a queue?", "file": "algorithms.md", "heading": "Breadth-first search"}
+{"split": "tune", "question": "Can Dijkstra handle negative edge weights?", "file": "algorithms.md", "heading": "Dijkstra's algorithm"}
+{"split": "test", "question": "Can a primary key be null?", "file": "databases.md", "heading": "Primary and foreign keys"}
+{"split": "tune", "question": "Which join keeps unmatched rows from the left table?", "file": "databases.md", "heading": "Joins"}
+{"split": "test", "question": "What does third normal form remove?", "file": "databases.md", "heading": "Normal forms"}
+{"split": "tune", "question": "What does durability mean for a transaction?", "file": "databases.md", "heading": "ACID"}
+{"split": "test", "question": "Why can't transactions see each other's unfinished work?", "file": "databases.md", "heading": "ACID"}
+{"split": "tune", "question": "Why do indexes slow down inserts?", "file": "databases.md", "heading": "B+ tree index"}
+{"split": "test", "question": "What are the growing and shrinking phases?", "file": "databases.md", "heading": "Two-phase locking"}
+{"split": "tune", "question": "Why is switching threads cheaper than processes?", "file": "operating-systems.md", "heading": "Processes and threads"}
+{"split": "test", "question": "Which scheduling method can starve long jobs?", "file": "operating-systems.md", "heading": "CPU scheduling"}
+{"split": "tune", "question": "What four conditions are needed for deadlock?", "file": "operating-systems.md", "heading": "Deadlock"}
+{"split": "test", "question": "What is a page fault?", "file": "operating-systems.md", "heading": "Virtual memory"}
+{"split": "tune", "question": "Why does a computer spend all its time swapping?", "file": "operating-systems.md", "heading": "Thrashing"}
+{"split": "test", "question": "How do I protect a critical section?", "file": "operating-systems.md", "heading": "Semaphores"}
+{"split": "tune", "question": "Name the seven OSI layers", "file": "networks.md", "heading": "OSI model"}
+{"split": "test", "question": "Which protocol suits live video?", "file": "networks.md", "heading": "TCP and UDP"}
+{"split": "tune", "question": "Is UDP reliable?", "file": "networks.md", "heading": "TCP and UDP"}
+{"split": "test", "question": "How does a TCP connection open?", "file": "networks.md", "heading": "Three-way handshake"}
+{"split": "tune", "question": "How are website names converted to IP addresses?", "file": "networks.md", "heading": "DNS"}
+{"split": "test", "question": "How many usable hosts are in a /24 network?", "file": "networks.md", "heading": "Subnetting"}
+{"split": "tune", "question": "What does TCP do after packet loss?", "file": "networks.md", "heading": "Congestion control"}
+{"split": "test", "question": "What is the sign of an underfitting model?", "file": "machine-learning.md", "heading": "Bias and variance"}
+{"split": "tune", "question": "Which regularization gives sparse weights?", "file": "machine-learning.md", "heading": "Regularization"}
+{"split": "test", "question": "How does L1 select features?", "file": "machine-learning.md", "heading": "Regularization"}
+{"split": "tune", "question": "What happens if the learning rate is too large?", "file": "machine-learning.md", "heading": "Gradient descent"}
+{"split": "test", "question": "How is the F1 score calculated?", "file": "machine-learning.md", "heading": "Precision and recall"}
+{"split": "tune", "question": "What does recall measure?", "file": "machine-learning.md", "heading": "Precision and recall"}
+{"split": "test", "question": "Why use k-fold instead of a single split?", "file": "machine-learning.md", "heading": "Cross-validation"}
+{"split": "tune", "question": "How is a random forest trained?", "file": "machine-learning.md", "heading": "Decision trees and random forests"}
+{"split": "test", "question": "How do I choose the number of clusters?", "file": "machine-learning.md", "heading": "K-means clustering"}
+{"split": "tune", "question": "Which calculus rule does backpropagation use?", "file": "neural-networks.md", "heading": "Backpropagation"}
+{"split": "test", "question": "What does ReLU return for negative numbers?", "file": "neural-networks.md", "heading": "Activation functions"}
+{"split": "tune", "question": "Why do early layers learn slowly?", "file": "neural-networks.md", "heading": "Vanishing gradients"}
+{"split": "test", "question": "Is dropout active at test time?", "file": "neural-networks.md", "heading": "Dropout"}
+{"split": "tune", "question": "What does pooling do to feature maps?", "file": "neural-networks.md", "heading": "Convolutional networks"}
+{"split": "test", "question": "What lets me train with higher learning rates?", "file": "neural-networks.md", "heading": "Batch normalization"}
+{"split": "tune", "question": "What does an eigenvalue tell us?", "file": "mathematics.md", "heading": "Eigenvalues"}
+{"split": "test", "question": "How do I update a prior with new evidence?", "file": "mathematics.md", "heading": "Bayes' theorem"}
+{"split": "tune", "question": "How much data lies within two standard deviations?", "file": "mathematics.md", "heading": "Normal distribution"}
+{"split": "test", "question": "When is a square matrix invertible?", "file": "mathematics.md", "heading": "Matrix rank"}
+{"split": "tune", "question": "Why are sample averages bell shaped?", "file": "mathematics.md", "heading": "Central limit theorem"}
+{"split": "test", "question": "What is the slope at a local maximum?", "file": "mathematics.md", "heading": "Derivatives"}
+{"split": "tune", "question": "How does a red-black tree stay balanced?", "file": null, "heading": null}
+{"split": "test", "question": "What is the time complexity of heap sort?", "file": null, "heading": null}
+{"split": "tune", "question": "How does the A* algorithm use a heuristic?", "file": null, "heading": null}
+{"split": "test", "question": "What is a minimum spanning tree?", "file": null, "heading": null}
+{"split": "tune", "question": "How do I write a recursive SQL query?", "file": null, "heading": null}
+{"split": "test", "question": "What is the CAP theorem?", "file": null, "heading": null}
+{"split": "tune", "question": "How does database sharding work?", "file": null, "heading": null}
+{"split": "test", "question": "What is a materialized view?", "file": null, "heading": null}
+{"split": "tune", "question": "How does the Linux kernel boot?", "file": null, "heading": null}
+{"split": "test", "question": "What is a system call?", "file": null, "heading": null}
+{"split": "tune", "question": "How does copy-on-write work after fork?", "file": null, "heading": null}
+{"split": "test", "question": "What is a spinlock?", "file": null, "heading": null}
+{"split": "tune", "question": "How does HTTPS encrypt traffic?", "file": null, "heading": null}
+{"split": "test", "question": "What is the difference between IPv4 and IPv6?", "file": null, "heading": null}
+{"split": "tune", "question": "How does BGP choose a route?", "file": null, "heading": null}
+{"split": "test", "question": "What is a CDN?", "file": null, "heading": null}
+{"split": "tune", "question": "How do support vector machines use kernels?", "file": null, "heading": null}
+{"split": "test", "question": "What is the difference between bagging and boosting?", "file": null, "heading": null}
+{"split": "tune", "question": "How does principal component analysis reduce dimensions?", "file": null, "heading": null}
+{"split": "test", "question": "What does the ROC curve show?", "file": null, "heading": null}
+{"split": "tune", "question": "How does attention work in transformers?", "file": null, "heading": null}
+{"split": "test", "question": "What is the role of the forget gate in an LSTM?", "file": null, "heading": null}
+{"split": "tune", "question": "How do diffusion models generate images?", "file": null, "heading": null}
+{"split": "test", "question": "What is transfer learning?", "file": null, "heading": null}
+{"split": "tune", "question": "What is the determinant of a matrix?", "file": null, "heading": null}
+{"split": "test", "question": "How do I integrate by parts?", "file": null, "heading": null}
+{"split": "tune", "question": "What is a Markov chain?", "file": null, "heading": null}
+{"split": "test", "question": "What does the p-value mean?", "file": null, "heading": null}
+{"split": "tune", "question": "Who won the cricket world cup in 2011?", "file": null, "heading": null}
+{"split": "test", "question": "What is the capital of Australia?", "file": null, "heading": null}
