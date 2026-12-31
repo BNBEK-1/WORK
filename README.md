@@ -27,9 +27,19 @@ citenotes index examples/notes
 citenotes search examples/notes "conditions for deadlock"
 ```
 
-To use your own notes, replace `examples/notes` with your folder. It reads `.md`, `.markdown` and `.txt` files. Run `citenotes index` again after you change your notes; only changed files are processed.
+To search in your browser instead:
 
-| Option | What it does |
+```bash
+citenotes serve examples/notes
+```
+
+Then open <http://127.0.0.1:8000>. The page is only reachable from your own computer.
+
+![Search page showing a passage about B+ trees with line numbers and highlighted words](docs/search-page.png)
+
+To use your own notes, replace `examples/notes` with your folder. It reads `.md`, `.markdown` and `.txt` files. Run `citenotes index` again after you change your notes, or restart `citenotes serve`. Only changed files are processed.
+
+| Search option | What it does |
 | --- | --- |
 | `"\"page fault\""` | Finds the words in that order |
 | `--limit 10` | Shows up to 10 results |
@@ -45,16 +55,32 @@ The exit code is 0 when something is found, 1 when it is not in your notes and 2
 3. **Rank.** Passages are ranked with BM25 (`k1 = 1.2`, `b = 0.75`), written from scratch in [`search.py`](src/citenotes/search.py).
 4. **Check the evidence.** Coverage is the share of the query that a passage contains, with rare words counting for more. Passages below the minimum are left out. If none remain, the answer is "Not in your notes."
 
+## How well it works
+
+I measured it on 80 questions about seven short files of computer science notes: 50 that the notes answer and 30 that they don't. Half the questions were for tuning. These are the results on the other half.
+
+| Finding the right passage (25 questions) | |
+| --- | --- |
+| Right passage is first (recall@1) | 0.96 |
+| Right passage is in the top 3 (recall@3) | 1.00 |
+| Mean reciprocal rank | 0.98 |
+
+The table above has no minimum coverage. The minimum decides when to say "Not in your notes", and it is a trade-off:
+
+| Minimum coverage | Right passage shown first | Correctly says "Not in your notes" | Balanced accuracy |
+| --- | --- | --- | --- |
+| None | 0.96 | 0.40 | 0.70 |
+| 0.40, best on the tuning half | 0.88 | 0.87 | 0.87 |
+| 0.50, the default | 0.80 | 1.00 | 0.90 |
+
+Balanced accuracy is the average of two shares: answerable questions that get any result, and unanswerable ones that get none. I kept 0.50, which I had set before measuring. Compared with 0.40 on the test half, it wrongly declines two more questions and correctly declines two more, so the two are close. Use `--min-coverage 0.4` if you would rather see more results.
+
+The notes and questions were written for this project, and the set is small: one question moves a score by 0.04 to 0.07. Expect lower scores on longer, messier notes. Run it yourself with `python evaluation/evaluate.py`, which also lists the questions it gets wrong.
+
 ## Limits
 
-- It matches words, not meaning. A search for "car" won't find "automobile".
+- It matches words, not meaning. "When does quicksort become slow?" finds nothing at the default setting, because the notes say "takes O(n^2) time".
 - It handles common English plurals only, so "running" and "run" are different words. Hindi words are matched exactly.
-- The 0.5 minimum coverage is a starting guess that has not been measured yet.
-
-## Next
-
-- Measure ranking quality and the "not in your notes" decision on a labeled set of questions
-- Search from a local web page
 
 ## Run the tests
 

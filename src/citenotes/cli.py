@@ -9,12 +9,20 @@ from pathlib import Path
 
 from citenotes.index import NotesIndexError, build_index, open_index
 from citenotes.search import MIN_COVERAGE, best_line, search
+from citenotes.web import HOST, make_server
 
 
 def _positive(value: str) -> int:
     number = int(value)
     if number < 1:
         raise argparse.ArgumentTypeError("must be 1 or more")
+    return number
+
+
+def _port(value: str) -> int:
+    number = int(value)
+    if not 0 <= number <= 65535:
+        raise argparse.ArgumentTypeError("must be between 0 and 65535")
     return number
 
 
@@ -43,6 +51,10 @@ def _parser() -> argparse.ArgumentParser:
         help="share of the query a passage must contain, from 0 to 1 (default: %(default)s)",
     )
     find.add_argument("--full", action="store_true", help="print whole passages")
+
+    serve = commands.add_parser("serve", help="update the index and start a local search page")
+    serve.add_argument("folder", type=Path)
+    serve.add_argument("--port", type=_port, default=8000, help="default: %(default)s")
     return parser
 
 
@@ -60,6 +72,8 @@ def main(argv: list[str] | None = None) -> int:
             f"{report.removed} removed, {report.unchanged} unchanged"
         )
         return 0
+    if args.command == "serve":
+        return _serve(args.folder, args.port)
 
     try:
         with closing(open_index(args.folder)) as db:
@@ -81,4 +95,20 @@ def main(argv: list[str] | None = None) -> int:
             f"   lines {result.start_line}-{result.end_line}, "
             f"score {result.score:.2f}, covers {result.coverage:.0%} of the query\n"
         )
+    return 0
+
+
+def _serve(folder: Path, port: int) -> int:
+    build_index(folder)
+    try:
+        server = make_server(folder, port)
+    except OSError as error:
+        print(f"Can't use port {port}: {error.strerror}. Try --port 8001.", file=sys.stderr)
+        return 2
+    with server:
+        print(f"Open http://{HOST}:{server.server_address[1]} (press Ctrl+C to stop)", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print()
     return 0
