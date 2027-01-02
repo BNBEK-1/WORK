@@ -11,7 +11,10 @@ from typing import NamedTuple
 _TOKEN = re.compile(r"[^\W_][\w\u0300-\u036f\u0900-\u0963\u0966-\u097f]*")
 
 STOPWORDS = frozenset(
-    ["a", "an", "and", "are", "as", "at", "be", "been", "but", "by", "can", "could", "did", "do", "does", "for", "from", "had", "has", "have", "how", "i", "if", "in", "into", "is", "it", "its", "me", "my", "of", "on", "or", "should", "so", "than", "that", "the", "their", "them", "then", "there", "these", "they", "this", "to", "was", "we", "were", "what", "when", "where", "which", "who", "why", "will", "with", "would", "you", "your"]
+    "a an and are as at be been but by can could did do does for from had has have "
+    "how i if in into is it its me my of on or should so than that the their them "
+    "then there these they this to was we were what when where which who why will "
+    "with would you your".split()
 )
 
 
