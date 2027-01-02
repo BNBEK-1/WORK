@@ -35,7 +35,15 @@ citenotes serve examples/notes
 
 Then open <http://127.0.0.1:8000>. The page is only reachable from your own computer.
 
-![Search page showing a passage about B+ trees with line numbers and highlighted words](docs/search-page.png)
+![Start page with a search box, topics and a shelf of notebooks](docs/start-page.png)
+
+- **Your notes on a shelf.** Each note is a notebook with its topics. Open one to read all of it, with line numbers.
+- **Answers with their place.** A result shows the passage, how much of your question it covers and which words it lacks. "Open in note" jumps to the line.
+- **Honest misses.** If nothing covers the question, the page says so. Close passages may follow, marked as not an answer.
+
+![Search results with line numbers in the margin and highlighted words](docs/search-page.png)
+
+The page is plain HTML and CSS without scripts. It shows only notes that are in the index and never opens a file from an address.
 
 To use your own notes, replace `examples/notes` with your folder. It reads `.md`, `.markdown` and `.txt` files. Run `citenotes index` again after you change your notes, or restart `citenotes serve`. Only changed files are processed.
 
@@ -91,4 +99,4 @@ pytest
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The page's font is Atkinson Hyperlegible Next, under the SIL Open Font License ([license](src/citenotes/static/FONT-LICENSE.txt)).

@@ -19,5 +19,8 @@ citenotes = "citenotes.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+citenotes = ["static/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
